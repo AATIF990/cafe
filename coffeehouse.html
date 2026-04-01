@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aatif's Coffee House - premium artisan coffee and elevated cafe experience.">
+  <title>Aatif’s Coffee House</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #1b1510;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-strong: rgba(255, 255, 255, 0.1);
+      --text: #f5eee8;
+      --muted: #d3c5b6;
+      --accent: #d9ae5d;
+      --accent-strong: #c89b2e;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, rgba(217, 174, 93, 0.14), transparent 34%),
+                  linear-gradient(180deg, #1f1710 0%, #1b1510 52%, #140f0b 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      display: block;
+      height: 92px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 64px;
+      background: rgba(20, 16, 13, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      position: relative;
+      z-index: 1100;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      position: absolute;
+      left: 10px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .menu-toggle span {
+      top: 20px;
+    }
+
+    .menu-toggle span::before {
+      content: '';
+      top: 12px;
+    }
+
+    .menu-toggle span::after {
+      content: '';
+      top: -12px;
+    }
+
+    body.menu-open .menu-toggle span {
+      opacity: 0;
+    }
+
+    body.menu-open .menu-toggle span::before {
+      transform: translateY(12px) rotate(45deg);
+    }
+
+    body.menu-open .menu-toggle span::after {
+      transform: translateY(-12px) rotate(-45deg);
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--accent);
+    }
+
+    section {
+      scroll-margin-top: 110px;
+    }
+
+    .card {
+      display: grid;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: popUp 0.75s ease forwards;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.28);
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.10s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.20s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+    .card:nth-child(6) { animation-delay: 0.30s; }
+    .card:nth-child(7) { animation-delay: 0.35s; }
+    .card:nth-child(8) { animation-delay: 0.40s; }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    main {
+      padding: 0 64px 64px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 92px);
+      display: flex;
+      align-items: center;
+      padding-left: 80px;
+      background: linear-gradient(180deg, rgba(24, 18, 14, 0.18), rgba(24, 18, 14, 0.98)),
+                  url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 92px 0 0;
+      background: linear-gradient(180deg, rgba(27, 21, 16, 0.16), rgba(27, 21, 16, 0.92));
+      pointer-events: none;
+    }
+
+    @keyframes popUp {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 520px;
+      z-index: 1;
+      animation: fadeIn 0.9s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 40rem;
+      margin-bottom: 30px;
+      color: #e9dbcc;
+      font-size: 1.05rem;
+    }
+
+    .hero button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #ead17b 0%, #c79b29 100%);
+      color: #1b120d;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero button:hover,
+    .hero button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      margin-bottom: 40px;
+    }
+
+    .menu,
+    .dashboard,
+    .membership,
+    .about,
+    .location {
+      padding: 96px 0;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      display: grid;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 24px 22px 26px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .card-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .card-button,
+    .checkout-button,
+    .secondary-button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      cursor: pointer;
+      color: #19100c;
+      background: linear-gradient(135deg, #e5c272 0%, #c89b29 100%);
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-button:hover,
+    .checkout-button:hover,
+    .secondary-button:hover,
+    .card-button:focus-visible,
+    .checkout-button:focus-visible,
+    .secondary-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px rgba(0, 0, 0, 0.16);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .cart {
+      position: sticky;
+      top: 110px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .cart h3 {
+      margin: 0 0 18px;
+      font-family: 'Playfair Display', serif;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .cart ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #e3d6c7;
+    }
+
+    .cart-total {
+      margin-top: 20px;
+      font-weight: 600;
+      color: var(--accent-strong);
+    }
+
+    .stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      padding: 28px;
+      width: 220px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat h3 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .stat p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .mcard {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+    }
+
+    .mcard h3 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      color: var(--text);
+    }
+
+    .mcard p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .about p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #e8dbd0;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .location iframe {
+      width: 100%;
+      min-height: 380px;
+      border: none;
+      border-radius: 26px;
+      background: #140f0b;
+    }
+
+    footer {
+      padding: 36px 0 24px;
+      text-align: center;
+      color: #bda892;
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      header,
+      main {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .layout-grid {
+        display: block;
+      }
+
+      .cart {
+        position: static;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      nav {
+        position: absolute;
+        top: 92px;
+        left: 0;
+        right: 0;
+        background: rgba(20, 16, 13, 0.98);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        z-index: 1010;
+      }
+
+      nav a {
+        padding: 16px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      nav a:first-child {
+        border-top: none;
+      }
+
+      body.menu-open nav {
+        max-height: 520px;
+        opacity: 1;
+      }
+
+      header {
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Aatif’s Coffee House</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span>
+    </button>
+    <nav id="primary-navigation">
+      <a href="#menu">Menu</a>
+      <a href="#cold-drinks">Cold Drinks</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#membership">Premium</a>
+      <a href="#about">About</a>
+      <a href="#location">Location</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Sip. Relax.<br>Repeat.</h1>
+        <p>Discover artisan coffee with elegant presentation, refined flavors, and a premium atmosphere curated for every guest.</p>
+        <button id="orderNowButton" type="button">Browse Menu</button>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2 class="section-heading">Our Coffee Selection</h2>
+      <div class="layout-grid">
+        <div class="menu-grid">
+          <article class="card">
+            <img loading="lazy" alt="Espresso with crema" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+            <div class="card-body">
+              <h3>Espresso</h3>
+              <p>Pure, concentrated, and bold — the foundation of every coffee ritual.</p>
+              <div class="price">$3.00</div>
+              <button class="card-button" type="button" onclick="addToCart('Espresso', 3)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Classic brewed coffee" src="https://images.unsplash.com/photo-1517705008121-6b7fe1daa8d5">
+            <div class="card-body">
+              <h3>Espresso & Coffee</h3>
+              <p>Choose between a bright pour-over, dark drip, or rich espresso shot.</p>
+              <div class="price">$3.50</div>
+              <button class="card-button" type="button" onclick="addToCart('Espresso & Coffee', 3.5)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Cold brew in a glass" src="https://images.unsplash.com/photo-1498804103079-a6351b050096">
+            <div class="card-body">
+              <h3>Cold Brew</h3>
+              <p>Slow-steeped and silky, with smooth chocolate and berry notes.</p>
+              <div class="price">$4.50</div>
+              <button class="card-button" type="button" onclick="addToCart('Cold Brew', 4.5)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Cappuccino with foam art" src="https://images.unsplash.com/photo-1521305916504-4a1121188589">
+            <div class="card-body">
+              <h3>Cappuccino</h3>
+              <p>Classic balance of espresso, steamed milk, and a creamy foam crown.</p>
+              <div class="price">$4.80</div>
+              <button class="card-button" type="button" onclick="addToCart('Cappuccino', 4.8)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Mocha coffee" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574">
+            <div class="card-body">
+              <h3>Mocha</h3>
+              <p>Velvety espresso blended with chocolate for a sweet, rich finish.</p>
+              <div class="price">$5.20</div>
+              <button class="card-button" type="button" onclick="addToCart('Mocha', 5.2)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Iced coffee in a glass" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+            <div class="card-body">
+              <h3>Iced Coffee</h3>
+              <p>Bright, chilled coffee with refreshing ice-cold clarity.</p>
+              <div class="price">$4.20</div>
+              <button class="card-button" type="button" onclick="addToCart('Iced Coffee', 4.2)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Latte with latte art" src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+            <div class="card-body">
+              <h3>Latte</h3>
+              <p>Smooth espresso softened with creamy steamed milk for a silky sip.</p>
+              <div class="price">$4.80</div>
+              <button class="card-button" type="button" onclick="addToCart('Latte', 4.8)">Add to Cart</button>
+            </div>
+          </article>
+          <article class="card">
+            <img loading="lazy" alt="Breve coffee" src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+            <div class="card-body">
+              <h3>Breve</h3>
+              <p>Ultra-creamy espresso with steamed half-and-half for a luxurious finish.</p>
+              <div class="price">$5.30</div>
+              <button class="card-button" type="button" onclick="addToCart('Breve', 5.3)">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="cart" id="cart">
+          <h3>Your Order</h3>
+          <ul id="items" aria-live="polite"></ul>
+          <div class="cart-total" id="total">Total: $0.00</div>
+          <button id="checkoutButton" class="checkout-button" type="button">Checkout</button>
+        </aside>
+      </div>
+
+      <h3 class="section-heading">Top Coffee Pairings</h3>
+      <div class="menu-grid">
+        <article class="card">
+          <img loading="lazy" alt="Assorted pastries" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+          <div class="card-body">
+            <h3>Pastries</h3>
+            <p>Croissants, pain au chocolat, and scones complement the complexity of coffee.</p>
+            <div class="price">$5.50</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Biscotti and cookies" src="https://images.unsplash.com/photo-1514432324607-a09d9f03f5ef">
+          <div class="card-body">
+            <h3>Cookies & Biscuits</h3>
+            <p>Biscotti and chocolate chip cookies are classic companions to dark roasts.</p>
+            <div class="price">$4.20</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Fresh donuts" src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+          <div class="card-body">
+            <h3>Donuts</h3>
+            <p>Sweet donuts offer a satisfying contrast to strong, bittersweet coffee.</p>
+            <div class="price">$3.90</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Coffee cake and bread" src="https://images.unsplash.com/photo-1542827637-3e49b3bbf6f0">
+          <div class="card-body">
+            <h3>Cakes & Breads</h3>
+            <p>Coffee cake, banana bread, and pumpkin bread make excellent complements.</p>
+            <div class="price">$5.20</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Berries and nuts" src="https://images.unsplash.com/photo-1506806732259-39c2d0268443">
+          <div class="card-body">
+            <h3>Fruit & Nuts</h3>
+            <p>Berries and roasted nuts bring a lighter, balanced contrast to lighter roasts.</p>
+            <div class="price">$4.50</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Breakfast sandwich" src="https://images.unsplash.com/photo-1551218808-94e220e084d2">
+          <div class="card-body">
+            <h3>Breakfast Favorites</h3>
+            <p>Scrambled eggs, bacon, and sausages add savory depth to your morning coffee.</p>
+            <div class="price">$7.50</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Avocado toast" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061">
+          <div class="card-body">
+            <h3>Toast & Spreads</h3>
+            <p>Avocado toast and pumpernickel slices are elegant, satisfying choices.</p>
+            <div class="price">$6.00</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Cheese board" src="https://images.unsplash.com/photo-1519681393784-d120267933ba">
+          <div class="card-body">
+            <h3>Cheese</h3>
+            <p>Soft cheeses and savory cheddar pair beautifully with many coffee blends.</p>
+            <div class="price">$6.80</div>
+          </div>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top: 30px;">
+        <div class="card-body">
+          <h3>Best Pairings by Coffee Type</h3>
+          <p>Dark Roast: rich, sweet items like donuts, chocolate treats, or pecan desserts.</p>
+          <p>Light/Medium Roast: lighter treats such as fruit-based items, nuts, and plain croissants.</p>
+          <p>Espresso: intense bites like chocolate-covered coffee beans or biscotti.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cold-drinks" id="cold-drinks">
+      <h2 class="section-heading">Cold Drinks</h2>
+      <div class="menu-grid">
+        <article class="card">
+          <img loading="lazy" alt="Coca-Cola in a glass" src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+          <div class="card-body">
+            <h3>Colas</h3>
+            <p>Coca-Cola, Pepsi, RC Cola, Mojo, Fresh Cola. Crisp, bubbly refreshment.</p>
+            <div class="price">$2.80</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Lemon-lime soda" src="https://images.unsplash.com/photo-1497534446932-c925b458314e">
+          <div class="card-body">
+            <h3>Lemon-Lime / Clear</h3>
+            <p>Sprite, 7 Up, Clemon, Lemu. Light citrus fizz to brighten the palate.</p>
+            <div class="price">$2.70</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Orange fruit soda" src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc">
+          <div class="card-body">
+            <h3>Orange / Fruit Flavored</h3>
+            <p>Mirinda, Sunquick Orange, Sunquick Mango, RC Q Orange for fruity sweetness.</p>
+            <div class="price">$2.95</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Energy drink" src="https://images.unsplash.com/photo-1510626176961-4b57b1c7aacf">
+          <div class="card-body">
+            <h3>Energy / Specialty</h3>
+            <p>Speed, Fresh Gear, RC Jeera Pani for an energizing, spicy refresh.</p>
+            <div class="price">$3.50</div>
+          </div>
+        </article>
+        <article class="card">
+          <img loading="lazy" alt="Basil seed drink" src="https://images.unsplash.com/photo-1598514982593-fc2c27f03fd6">
+          <div class="card-body">
+            <h3>Other Refreshers</h3>
+            <p>Dolphin Nata De Coco and Basil Seed Drinks for a chewy, tropical treat.</p>
+            <div class="price">$3.20</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+      <h2 class="section-heading">Performance at a Glance</h2>
+      <div class="stats">
+        <div class="stat">
+          <h3>120+</h3>
+          <p>Daily orders served</p>
+        </div>
+        <div class="stat">
+          <h3>15</h3>
+          <p>Signature brews</p>
+        </div>
+        <div class="stat">
+          <h3>98%</h3>
+          <p>Guest satisfaction</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="membership" id="membership">
+      <h2 class="section-heading">Premium Membership</h2>
+      <div class="cards">
+        <article class="mcard">
+          <h3>Gold Brew</h3>
+          <div class="price">$9 / month</div>
+          <p>Enjoy 10% off every order and exclusive seasonal offers.</p>
+          <button class="secondary-button" type="button">Join Gold</button>
+        </article>
+        <article class="mcard">
+          <h3>Royal Roast</h3>
+          <div class="price">$19 / month</div>
+          <p>Receive a free premium drink weekly and priority reservations.</p>
+          <button class="secondary-button" type="button">Join Royal</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-heading">About Us</h2>
+      <p>
+        Welcome to Aatif’s Coffee House, where our neighborhood comes to connect. Founded in 1983, we wanted to create more than just a place to get a caffeine fix—we wanted a 'third place' between home and work. Whether you are catching up with friends, diving into a book, or finding your focus, our cozy corner is your home away from home. We pride ourselves on welcoming service, community art, and, of course, locally roasted coffee that warms you from the inside out.
+      </p>
+    </section>
+
+    <section class="location" id="location">
+      <h2 class="section-heading">Visit Us</h2>
+      <iframe src="https://www.google.com/maps?q=coffee%20shop&output=embed" title="Aatif's Coffee House location"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    Crafted for refined coffee rituals and effortless daily moments.
+  </footer>
+
+  <script>
+    let total = 0;
+    const itemsList = document.getElementById('items');
+    const totalElement = document.getElementById('total');
+
+    function addToCart(name, price) {
+      const listItem = document.createElement('li');
+      listItem.className = 'cart-item';
+      listItem.textContent = `${name} — $${price.toFixed(2)}`;
+      itemsList.appendChild(listItem);
+      total += price;
+      totalElement.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    document.getElementById('orderNowButton').addEventListener('click', () => {
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelectorAll('nav a');
+
+    menuToggle.addEventListener('click', () => {
+      const open = document.body.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        document.body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('checkoutButton').addEventListener('click', () => {
+      if (total <= 0) {
+        window.alert('Your cart is empty. Add an item before checking out.');
+        return;
+      }
+      window.alert(`Thank you for your order! Total: $${total.toFixed(2)}`);
+    });
+  </script>
+</body>
+</html>
